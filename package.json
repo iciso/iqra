@@ -8,6 +8,7 @@
     "lint": "eslint .",
     "start": "next start",
     "check:locales": "tsx scripts/check-locales.ts",
+    "check:help": "tsx scripts/check-help.ts",
     "check:questions": "tsx scripts/check-questions.ts",
     "content:export": "tsx scripts/export-content.ts",
     "content:check": "tsx scripts/export-content.ts --check && tsx scripts/check-content.ts",
