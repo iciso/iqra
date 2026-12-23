@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Button } from "@/components/ui/button"
-import { Trophy, Menu } from "lucide-react"
+import { HelpCircle, Trophy, Menu } from "lucide-react"
 import { useState } from "react"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
 import { ThemeToggle } from "@/components/theme-toggle"
@@ -17,14 +17,19 @@ import type { Locale } from "@/lib/i18n/config"
 import { NAV_ITEMS } from "@/lib/nav-items"
 
 // Where the desktop nav takes over from the menu button, per language. Tamil labels are the
-// longest: one line needs ~1170px (logo 86 + nav 1082, measured), more than the lg row (976px at
-// 1024) or the 6xl row (1104px), so Tamil keeps the menu button until xl and gets a wider row there.
-// English and Bangla (nav 800px) fit at lg.
-const NAV_LAYOUT: Record<Locale, { row: string; desktop: string; mobile: string }> = {
-  en: { row: "max-w-6xl", desktop: "hidden lg:flex", mobile: "lg:hidden" },
-  bn: { row: "max-w-6xl", desktop: "hidden lg:flex", mobile: "lg:hidden" },
-  ta: { row: "max-w-7xl", desktop: "hidden xl:flex", mobile: "xl:hidden" },
+// longest, so Tamil keeps the menu button until xl, gets a wider row there, and tighter buttons
+// (English and Bangla get the tighter buttons from lg to xl).
+// Help is a question mark in the desktop row where its word does not fit next to the challenge
+// bell: from lg to xl in English and Bangla, always in Tamil. The phone menu always shows the word.
+type NavLayout = { row: string; desktop: string; mobile: string; button: string; helpIcon: string; helpText: string }
+
+const NAV_LAYOUT: Record<Locale, NavLayout> = {
+  en: { row: "max-w-6xl", desktop: "hidden lg:flex", mobile: "lg:hidden", button: "lg:px-3 xl:px-4", helpIcon: "xl:hidden", helpText: "sr-only xl:not-sr-only" },
+  bn: { row: "max-w-6xl", desktop: "hidden lg:flex", mobile: "lg:hidden", button: "lg:px-3 xl:px-4", helpIcon: "xl:hidden", helpText: "sr-only xl:not-sr-only" },
+  ta: { row: "max-w-7xl", desktop: "hidden xl:flex", mobile: "xl:hidden", button: "px-3", helpIcon: "", helpText: "sr-only" },
 }
+
+const HELP_HREF = "/help"
 
 const isActive = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`)
 
@@ -42,13 +47,15 @@ const Header = () => {
 
   const navButton = (item: (typeof NAV_ITEMS)[number], mobile = false) => {
     const active = isActive(pathname, item.href)
+    const helpMark = !mobile && item.href === HELP_HREF
     return (
       <Button
         key={item.href}
         asChild
         variant="ghost"
         className={cn(
-          mobile && "w-full justify-start",
+          mobile ? "w-full justify-start" : layout.button,
+          helpMark && "px-3",
           active && "bg-accent font-semibold text-green-700 dark:text-green-400",
         )}
       >
@@ -56,8 +63,10 @@ const Header = () => {
           href={item.href}
           aria-current={active ? "page" : undefined}
           onClick={mobile ? closeMobileMenu : undefined}
+          title={helpMark ? t(item.key) : undefined}
         >
-          {t(item.key)}
+          {helpMark && <HelpCircle aria-hidden="true" className={cn("h-5 w-5", layout.helpIcon)} />}
+          <span className={helpMark ? layout.helpText : undefined}>{t(item.key)}</span>
         </Link>
       </Button>
     )
