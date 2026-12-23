@@ -14,15 +14,7 @@ import { useTranslation } from "react-i18next"
 import LanguageSwitcher from "@/components/i18n/language-switcher"
 import { useLocale } from "@/lib/i18n/locale-context"
 import type { Locale } from "@/lib/i18n/config"
-
-const NAV_ITEMS = [
-  { href: "/subjects", key: "nav.subjects" },
-  { href: "/challenges", key: "nav.challenges" },
-  { href: "/leaderboard", key: "nav.leaderboard" },
-  { href: "/profile", key: "nav.profile" },
-  { href: "/how", key: "nav.how" },
-  { href: "/about", key: "nav.about" },
-]
+import { NAV_ITEMS } from "@/lib/nav-items"
 
 // Where the desktop nav takes over from the menu button, per language. Tamil labels are the
 // longest: one line needs ~1170px (logo 86 + nav 1082, measured), more than the lg row (976px at

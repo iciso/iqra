@@ -2,17 +2,10 @@
 
 import Link from "next/link"
 import { useTranslation } from "react-i18next"
+import { FOOTER_LINKS } from "@/lib/nav-items"
 
 const linkClass =
   "text-muted-foreground underline-offset-4 hover:text-foreground hover:underline dark:text-muted-foreground dark:hover:text-foreground"
-
-const FOOTER_LINKS = [
-  { href: "https://creativecommons.org/licenses/by/4.0/", key: "footer.license", external: true },
-  { href: "/about", key: "footer.about", external: false },
-  { href: "/translations", key: "footer.translations", external: false },
-  { href: "https://github.com/iciso/iqra/blob/main/contribute.md", key: "footer.contribute", external: true },
-  { href: "https://github.com/iciso/iqra", key: "footer.github", external: true },
-]
 
 const WHATSAPP_HREF = "https://wa.me/917558845528?text=Hi%20Rafique%2C%0AMy%20suggestion%20for%20IQRA%20is"
 
