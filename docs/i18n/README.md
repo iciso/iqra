@@ -58,6 +58,14 @@ Either way:
 
 Rows: one per field. `field` is `question`, `option1`..`option4` or `explanation`. The last column, `status`, is for reading only (see below); the import ignores it.
 
+## Help pages
+
+The help texts are in `locales/<lng>/pages/help.json` (`/help` and the pages under it). They say how to use the app and hold no religious teaching.
+
+- `locales/bn/pages/help.json` and `locales/ta/pages/help.json` are **waiting for a check by a native speaker**. Remove this line when it is done.
+- Button names inside the help are written as `$t(common:quiz.submit)`, so they always match the button. Keep these parts as they are.
+- `pnpm check:help` fails when a help page links to a page that does not exist, or when a menu page has no help.
+
 ## When English changes
 
 Each translated question keeps `"src"`: an 8-character fingerprint of the English it was translated from (question + options + explanation; `lib/i18n/source-fingerprint.ts`). When someone edits that English in `data/*.ts`, the fingerprint stops matching and the translation is **stale**:
