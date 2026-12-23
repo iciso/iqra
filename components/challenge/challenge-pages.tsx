@@ -5,6 +5,7 @@ import { Trophy } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import { LoadingAnimation } from "@/components/loading-animation"
 import PageHeader from "@/components/shared/page-header"
+import HelpLink from "@/components/help/help-link"
 import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 
@@ -22,7 +23,7 @@ export const ChallengeLoading = ({ textKey }: { textKey: LoadingKey }) => {
 
 export const ChallengesHeader = () => {
   const { t } = useTranslation("challenges")
-  return <PageHeader title={t("page.title")} subtitle={t("page.subtitle")} />
+  return <PageHeader title={t("page.title")} subtitle={t("page.subtitle")} actions={<HelpLink slug="send-a-challenge" />} />
 }
 
 export const ChallengeComingSoon = () => {

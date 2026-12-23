@@ -13,6 +13,7 @@ import { useAuth } from "@/contexts/auth-context"
 import { getLeaderboardEntriesAction } from "@/app/actions/leaderboard"
 import type { LeaderboardEntriesResult } from "@/lib/server/leaderboard-data"
 import PageHeader from "@/components/shared/page-header"
+import HelpLink from "@/components/help/help-link"
 import EmptyState from "@/components/shared/empty-state"
 import { pageContainerClass } from "@/lib/page-layout"
 
@@ -227,6 +228,7 @@ export default function LeaderboardClient({ initialEntries }: { initialEntries?:
       <div className={pageContainerClass}>
       <PageHeader
         title={t("leaderboard.title")}
+        actions={<HelpLink slug="leaderboard" />}
         icon={
           <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-green-50 dark:bg-green-900/40">
             <Trophy className="h-6 w-6 text-green-600 dark:text-green-400" />
@@ -246,6 +248,7 @@ export default function LeaderboardClient({ initialEntries }: { initialEntries?:
     <div className={pageContainerClass}>
       <PageHeader
         title={t("leaderboard.title")}
+        actions={<HelpLink slug="leaderboard" />}
         icon={
           <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-green-50 dark:bg-green-900/40">
             <Trophy className="h-6 w-6 text-green-600 dark:text-green-400" />

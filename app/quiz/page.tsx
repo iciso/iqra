@@ -3,6 +3,7 @@ import type { TFunction } from "i18next"
 import QuizContainer from "@/components/quiz/quiz-container"
 import TranslationBanner from "@/components/quiz/translation-banner"
 import FixedLocaleProvider from "@/components/i18n/fixed-locale-provider"
+import HelpLink from "@/components/help/help-link"
 import type { ContentStatus, DifficultyLevel, QuizQuestion } from "@/types/quiz"
 import { pageMetadata } from "@/lib/seo"
 import { getRequestLocale, getServerT } from "@/lib/i18n/server-locale"
@@ -255,6 +256,9 @@ function SectionPicker({
         <Link href="/subjects" className="text-sm text-green-700 underline dark:text-green-400">
           {t("quiz.section.back")}
         </Link>
+      </div>
+      <div className="mt-4 text-center">
+        <HelpLink slug="take-a-quiz" />
       </div>
     </div>
   )

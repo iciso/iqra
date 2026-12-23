@@ -5,6 +5,7 @@ import { Trans, useTranslation } from "react-i18next"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import HelpLink from "@/components/help/help-link"
 import { Trophy } from "lucide-react"
 
 interface NameInputModalProps {
@@ -124,6 +125,9 @@ export function NameInputModal({
           <p className="text-xs text-gray-500 dark:text-gray-400 text-center">
             {t("nameModal.hint")}
           </p>
+          <div className="text-center">
+            <HelpLink slug="save-your-score" newTab />
+          </div>
         </div>
       </DialogContent>
     </Dialog>

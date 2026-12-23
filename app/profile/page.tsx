@@ -7,6 +7,7 @@ import { useEffect, useEffectEvent, useState, useSyncExternalStore } from "react
 import { Trans, useTranslation } from "react-i18next"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import PageHeader from "@/components/shared/page-header"
+import HelpLink from "@/components/help/help-link"
 import EmptyState from "@/components/shared/empty-state"
 import { pageContainerClass } from "@/lib/page-layout"
 import { Button } from "@/components/ui/button"
@@ -188,6 +189,7 @@ export default function ProfilePage() {
         <PageHeader
           title={t("profile.viewTitle")}
           subtitle={t("profile.viewSubtitle")}
+          actions={<HelpLink slug="profile" />}
           icon={
             <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-green-50 dark:bg-green-900/40">
               <Trophy className="h-6 w-6 text-green-600 dark:text-green-400" />

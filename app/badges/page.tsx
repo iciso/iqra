@@ -4,6 +4,7 @@ import { useMemo, useSyncExternalStore } from "react"
 import { useTranslation } from "react-i18next"
 import BadgesCollection from "@/components/badges/badges-collection"
 import PageHeader from "@/components/shared/page-header"
+import HelpLink from "@/components/help/help-link"
 import { pageContainerClass } from "@/lib/page-layout"
 
 // Badges live in localStorage. The snapshot is the raw string (stable between
@@ -46,6 +47,7 @@ export default function BadgesPage() {
       <PageHeader
         title={t("badges.title")}
         subtitle={t("badges.subtitle")}
+        actions={<HelpLink slug="badges" />}
       />
 
       <div className="mx-auto w-full max-w-4xl">
