@@ -10,7 +10,7 @@
     "help": "Help",
     "newTab": "opens in a new tab",
     "stuckTitle": "Still stuck?",
-    "stuckText": "The About page shows how to reach us.",
+    "stuckText": "Our WhatsApp number is on the About page, under “$t(about:tabs.players)”.",
     "contact": "Open the About page"
   },
   "groups": {
@@ -80,24 +80,25 @@
       "summary": "Look at your scores, past quizzes and challenges.",
       "steps": {
         "s1": "Open “$t(common:nav.profile)” from the menu.",
-        "s2": "Type the name you play with. Press “$t(profile:profile.view)”.",
+        "s2": "If it asks for your name, type the name you play with and press “$t(profile:profile.view)”.",
         "s3": "“$t(profile:profile.tabStats)” shows your points and your percent.",
         "s4": "“$t(profile:profile.tabHistory)” shows your last 10 quizzes.",
         "s5": "“$t(profile:profile.tabChallenges)” shows the challenges you sent and got.",
-        "s6": "To use another name, press the pencil next to your name."
+        "s6": "To use another name, press the pencil next to your name. Type the new name. Then press the green button next to it."
       },
       "notes": {
         "n1": "You do not need an account or a password. Your name is all we use.",
         "n2": "Anyone who types your name can see the same results.",
-        "n3": "Changing the name shows the results of the new name. It does not move your old scores."
+        "n3": "Changing the name shows the results of the new name. It does not move your old scores.",
+        "n4": "These parts show only after a score is saved under your name."
       }
     },
     "badges": {
       "title": "Collect badges",
       "summary": "See which badges you have and how to get more.",
       "steps": {
-        "s1": "Open “$t(common:nav.profile)” from the menu and type your name.",
-        "s2": "Press “$t(profile:profile.tabBadges)”. The badge page opens.",
+        "s1": "Open “$t(common:nav.leaderboard)” from the menu.",
+        "s2": "Press “$t(challenges:leaderboard.viewBadges)” at the bottom. The badge page opens.",
         "s3": "Take a quiz to get your first badge.",
         "s4": "Score 80% to 99% to get the “$t(profile:badges.items.high_score.name)” badge.",
         "s5": "Get every answer right to get the “$t(profile:badges.items.perfect_score.name)” badge.",
@@ -131,7 +132,7 @@
         "s2": "Find the player. Press “$t(challenges:players.challenge)” next to the name.",
         "s3": "Pick a topic and a difficulty.",
         "s4": "Under “$t(challenges:dialog.chooseSection)”, pick a section of questions.",
-        "s5": "Press “$t(challenges:dialog.send)”. If we do not know your name yet, type it when asked.",
+        "s5": "Press “$t(challenges:dialog.send)”. If a box asks for your name, type it and press “$t(challenges:name.save)”.",
         "s6": "Your own quiz opens. Answer the questions. You play first.",
         "s7": "On the last question, press “$t(common:quiz.sendChallenge)”."
       },
@@ -140,7 +141,8 @@
         "n2": "The clock turns red in the last minute.",
         "n3": "Both players get the same questions in the same order.",
         "n4": "Only people who have already saved a score are in the list.",
-        "n5": "“$t(challenges:dialog.played)” on a section means one was already used between you two. You can still pick it."
+        "n5": "“$t(challenges:dialog.played)” on a section means one was already used between you two. You can still pick it.",
+        "n6": "The other player can see the challenge as soon as your quiz opens, even before you finish."
       }
     },
     "answer-a-challenge": {
@@ -150,7 +152,7 @@
         "s1": "Look at the bell at the top of the page. A number means someone challenged you.",
         "s2": "Press the bell.",
         "s3": "Press “$t(challenges:bell.accept)” to play. The same questions open for you.",
-        "s4": "Press “$t(challenges:bell.decline)” if you do not want to play. The challenge is removed."
+        "s4": "Press “$t(challenges:bell.decline)” if you do not want to play. The challenge goes away from the bell."
       },
       "notes": {
         "n1": "The bell shows only when this browser knows your name. Type it on the profile page first.",
@@ -170,7 +172,9 @@
       },
       "notes": {
         "n1": "“$t(profile:profile.awaiting)” or “$t(profile:profile.notPlayed)” means a player has not finished yet.",
-        "n2": "The higher score wins. The same score is a tie."
+        "n2": "The higher score wins. The same score is a tie.",
+        "n3": "“$t(profile:status.declined)” means the player said no to the challenge.",
+        "n4": "You see “$t(profile:profile.tabChallenges)” only after a score is saved under your name."
       }
     },
     "questions": {
@@ -192,10 +196,10 @@
       "title": "Scores and leaderboard",
       "items": {
         "nameShort": { "q": "Why is my name not accepted?", "a": "A name needs at least 2 characters." },
-        "notSaved": { "q": "Why does it say “$t(common:results.saveFailed)”?", "a": "If you skipped the name box and this browser does not know your name, we cannot save the score. Next time, type your name. If you have a name already, press “$t(common:results.retry)”." },
+        "notSaved": { "q": "Why does it say “$t(common:results.saveFailed)”?", "a": "If this browser does not know your name, load the page again. The name box comes back. Type your name and press “$t(profile:nameModal.add)”. If you have a name already, press “$t(common:results.retry)”." },
         "skipSaved": { "q": "I pressed “$t(profile:nameModal.skip)”. Why was my score saved?", "a": "This browser already knew your name from before. The score was saved under that name." },
         "noResults": { "q": "Why does it say “$t(common:results.noResultsTitle)”?", "a": "The results page shows the last quiz finished in this browser. Finish a quiz first." },
-        "myRank": { "q": "Why can’t the leaderboard find me?", "a": "IQRA has no sign-in, so the “$t(challenges:leaderboard.findMe)” button cannot tell who you are. Look for your name in the list." }
+        "myRank": { "q": "I have played. Why does the leaderboard say “$t(challenges:leaderboard.newHere)”?", "a": "IQRA has no sign-in, so this box cannot tell who you are. Everyone sees it. Look for your name in the list." }
       }
     },
     "challenge": {
@@ -206,14 +210,14 @@
         "noPlayer": { "q": "Why can’t I find my friend in the list?", "a": "Your friend must take a quiz and save a score first." },
         "timeUp": { "q": "Why did my challenge end before I finished?", "a": "A challenge lasts 5 minutes. When the time is up, it ends with the score you have." },
         "notFound": { "q": "Why does it say “$t(challenges:resultsNotFound.title)”?", "a": "The link is wrong, or the challenge does not exist any more. Ask the sender for the link again." },
-        "sendFailed": { "q": "Why does it say “$t(challenges:dialog.sendFailed)”?", "a": "We could not save the challenge. Check your internet and try again." }
+        "sendFailed": { "q": "Why does it say “$t(challenges:dialog.errorHeading)” when I send a challenge?", "a": "We could not save the challenge. Check your internet and try again." }
       }
     },
     "profile": {
       "title": "Profile and badges",
       "items": {
         "noHistory": { "q": "Why does my profile say there is no quiz history?", "a": "No score is saved under that name. Check the spelling, or take a quiz and save your score." },
-        "oldScores": { "q": "I changed my name. Where are my old scores?", "a": "They are still under the old name. Type the old name to see them." },
+        "oldScores": { "q": "I changed my name. Where are my old scores?", "a": "They are still under the old name. On your profile, press the pencil, type the old name and press the green button." },
         "badgesGone": { "q": "Where did my badges go?", "a": "Badges are kept only in the browser where you got them. They do not move to another phone or computer." }
       }
     }
